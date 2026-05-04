@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Piu</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    background: radial-gradient(ellipse at bottom, #0b1d3a 0%, #020111 100%);
+    overflow:hidden;
+    font-family:'Playfair Display', serif;
+    color:#f5f3ff;
+}
+
+/* ================= STAR SKY ================= */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+        radial-gradient(1px 1px at 20% 30%, white, transparent),
+        radial-gradient(1px 1px at 40% 70%, white, transparent),
+        radial-gradient(1px 1px at 60% 20%, white, transparent),
+        radial-gradient(1px 1px at 80% 50%, white, transparent),
+        radial-gradient(1px 1px at 10% 80%, white, transparent);
+    background-size:200px 200px;
+    animation: twinkle 35s linear infinite;
+    opacity:0.9;
+}
+
+@keyframes twinkle{
+    from{background-position:0 0;}
+    to{background-position:-1200px 600px;}
+}
+
+/* ================= EXTRA SPARKLE STARS ================= */
+.sparkle{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* ================= SHOOTING STARS ================= */
+.shooting-star{
+    position:absolute;
+    top:-10%;
+    width:2px;
+    height:130px;
+    background: linear-gradient(white, transparent);
+    opacity:0.8;
+    transform: rotate(45deg);
+    animation: shoot 4s linear infinite;
+}
+
+.shooting-star:nth-child(1){ left:25%; animation-delay:0s; }
+.shooting-star:nth-child(2){ left:55%; animation-delay:2s; }
+.shooting-star:nth-child(3){ left:80%; animation-delay:4s; }
+
+@keyframes shoot{
+    0%{ transform: translateY(0) rotate(45deg); opacity:1; }
+    100%{ transform: translateY(120vh) rotate(45deg); opacity:0; }
+}
+
+/* ================= ROSE PETALS ================= */
+.petal{
+    position:absolute;
+    top:-10%;
+    width:18px;
+    height:18px;
+    background: radial-gradient(circle at 30% 30%, #ffb6c1, #c2185b);
+    border-radius: 60% 40% 60% 40%;
+    opacity:0.8;
+    animation: fall 10s linear infinite;
+}
+
+.petal:nth-child(1){ left:10%; animation-delay:0s;}
+.petal:nth-child(2){ left:30%; animation-delay:2s;}
+.petal:nth-child(3){ left:50%; animation-delay:4s;}
+.petal:nth-child(4){ left:70%; animation-delay:6s;}
+.petal:nth-child(5){ left:90%; animation-delay:8s;}
+
+@keyframes fall{
+    0%{ transform:translateY(0) rotate(0deg); }
+    100%{ transform:translateY(120vh) rotate(360deg); }
+}
+
+/* ================= MOON ================= */
+.moon{
+    position:absolute;
+    top:10%;
+    right:14%;
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    background: radial-gradient(circle, #fff 30%, #ddd 60%);
+    box-shadow:0 0 90px rgba(255,255,255,0.6);
+}
+
+/* ================= CONTENT ================= */
+.container{
+    position:relative;
+    z-index:2;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.card{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    border-radius:34px;
+    padding:80px 95px;
+    box-shadow:0 0 120px rgba(120,140,255,0.35);
+    animation: fadeUp 3s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(60px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* ================= LETTER BY LETTER NAME ================= */
+.name span{
+    font-size:60px;
+    letter-spacing:6px;
+    display:inline-block;
+    opacity:0;
+    animation: letterAppear 0.8s forwards;
+}
+
+.name span:nth-child(1){animation-delay:3s;}
+.name span:nth-child(2){animation-delay:3.4s;}
+.name span:nth-child(3){animation-delay:3.8s;}
+.name span:nth-child(4){animation-delay:4.2s;}
+.name span:nth-child(5){animation-delay:4.6s;}
+.name span:nth-child(6){animation-delay:5s;}
+.name span:nth-child(7){animation-delay:5.4s;}
+
+@keyframes letterAppear{
+    from{opacity:0; transform:translateY(20px);}
+    to{
+        opacity:1;
+        transform:translateY(0);
+        text-shadow:0 0 30px rgba(180,200,255,0.9);
+    }
+}
+
+.subtitle{
+    font-size:20px;
+    opacity:0.85;
+    margin-bottom:35px;
+}
+
+.message{
+    font-size:26px;
+    line-height:1.75;
+}
+
+.signature{
+    margin-top:36px;
+    font-size:14px;
+    letter-spacing:4px;
+    opacity:0.6;
+}
+
+/* ================= MUSIC BUTTON ================= */
+.music-btn{
+    margin-top:45px;
+    padding:15px 36px;
+    border-radius:40px;
+    border:1px solid rgba(255,255,255,0.4);
+    background:transparent;
+    color:white;
+    font-size:14px;
+    letter-spacing:4px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.music-btn:hover{
+    background:rgba(255,255,255,0.18);
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- Sparkle stars -->
+<div class="sparkle" style="top:20%;left:30%"></div>
+<div class="sparkle" style="top:40%;left:60%"></div>
+<div class="sparkle" style="top:70%;left:20%"></div>
+
+<!-- Shooting stars -->
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+
+<!-- Rose petals -->
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+
+<div class="moon"></div>
+
+<audio controls id="bgMusic" loop>
+    <source src="cant_help_falling_in_love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div class="card">
+
+        <div class="name">
+            <span>P</span><span>r</span><span>e</span><span>o</span><span>n</span><span>t</span><span>y</span>
+        </div>
+
+        <div class="subtitle">Happy Birthday ✨</div>
+
+        <div class="message">
+            “Tonight the stars chose a name to shine for.<br><br>
+            May every wish you make beneath this sky<br>
+            gently find its way to happiness.”
+        </div>
+
+        <div class="signature">
+            — someone who admires you under the same stars
+        </div>
+
+        <button class="music-btn" onclick="playMusic()">▶ PLAY MUSIC</button>
+    </div>
+</div>
+
+<script>
+function playMusic(){
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.45;
+    music.play();
+}
+</script>
+
+</body>
+</html>
